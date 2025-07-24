@@ -8,10 +8,10 @@ using YoutubersChai.Api.Infrastructure.Data;
 
 #nullable disable
 
-namespace Youtuber_sChai.Api.Migrations
+namespace YoutubersChai.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250701130005_InitialCreate")]
+    [Migration("20250722062309_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -33,7 +33,6 @@ namespace Youtuber_sChai.Api.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -53,7 +52,6 @@ namespace Youtuber_sChai.Api.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")

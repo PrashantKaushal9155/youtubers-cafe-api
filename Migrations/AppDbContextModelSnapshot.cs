@@ -7,7 +7,7 @@ using YoutubersChai.Api.Infrastructure.Data;
 
 #nullable disable
 
-namespace Youtuber_sChai.Api.Migrations
+namespace YoutubersChai.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
@@ -30,7 +30,6 @@ namespace Youtuber_sChai.Api.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -50,7 +49,6 @@ namespace Youtuber_sChai.Api.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
