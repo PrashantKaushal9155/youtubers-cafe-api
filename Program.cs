@@ -41,6 +41,7 @@ app.UseHttpsRedirection();
 
 app.MapCategoryEndpoints();
 app.MapMenuItemEndpoints();
+app.MapOrdersEndpoints();
 app.UseStaticFiles();
 DbSeeder.SeedData(app);
 app.UseCors(MyAllowSpecificOrigins);
