@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using YoutubersChai.Api.Domain.Models;
+using YoutubersChai.Api.Domain.Entities;
 
 namespace Youtuber_sChai.Api.Domain.Validators
 {

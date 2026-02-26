@@ -1,4 +1,4 @@
-﻿namespace YoutubersChai.Api.Domain.Models
+﻿namespace YoutubersChai.Api.Domain.Enums
 {
     public enum OrderStatus
     {

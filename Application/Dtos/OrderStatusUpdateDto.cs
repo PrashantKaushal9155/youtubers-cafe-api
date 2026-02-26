@@ -1,6 +1,6 @@
-﻿using YoutubersChai.Api.Domain.Models;
+﻿using YoutubersChai.Api.Domain.Enums;
 
-namespace YoutubersChai.Api.Domain.Dtos
+namespace YoutubersChai.Api.Application.Dtos
 {
     public class OrderStatusUpdateDto
     {

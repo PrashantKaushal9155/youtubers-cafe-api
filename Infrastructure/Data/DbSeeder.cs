@@ -1,54 +1,89 @@
-﻿using Microsoft.AspNetCore.Authorization.Infrastructure;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using YoutubersChai.Api.Domain.Models;
+using YoutubersChai.Api.Domain.Entities;
 
 namespace YoutubersChai.Api.Infrastructure.Data
 {
-    public static class DbSeeder
+    public class DbSeeder
     {
-        public static void SeedData(WebApplication app)
+        private readonly AppDbContext context;
+        private readonly IPasswordHasher<User> passwordHasher;
+
+        public DbSeeder (AppDbContext context, IPasswordHasher<User> passwordHasher)
         {
-            using var scope = app.Services.CreateScope();
-            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            this.context = context;
+            this.passwordHasher = passwordHasher;
+        }
 
-            // Run pending migrations automatically
-            db.Database.Migrate();
+        public void SeedData()
+        {
+            context.Database.Migrate();
 
-            // Seed Categories if missing
-            var defaultCategories = new List<string> { "Tea & Coffee", "Pizza", "Sandwich", "Pasta" };
-            foreach (var categoryName in defaultCategories)
+            SeedCategories();
+            SeedMenuItems();
+            SeedUsers();
+
+            context.SaveChanges();
+        }
+
+        private void SeedCategories()
+        {
+            var defaultCategories = new List<string> { "Tea", "Coffee", "Pizza", "Sandwich", "Pasta" };
+            foreach (var category in defaultCategories)
             {
-                if(!db.Categories.Any(c => c.Name == categoryName))
+                if(!context.Categories.Any(c => c.Name == category))
                 {
-                    db.Categories.Add(new Category { Name = categoryName });
+                    context.Categories.Add(new Category { Name = category });
                 }
+                context.SaveChanges();
             }
-            db.SaveChanges();
+        }
 
-            //Seed MenuItems if missing
+        private void SeedMenuItems()
+        {
+            var chaiCategory = context.Categories.FirstOrDefault(c => c.Name == "Tea");
+            var pizzaCategory = context.Categories.FirstOrDefault(c => c.Name == "Pizza");
 
-                var chaiCategoryId = db.Categories.First(c => c.Name == "Tea & Coffee").Id;
-                var pizzaCategoryId = db.Categories.First(c => c.Name == "Pizza").Id;
+            if(chaiCategory != null)
+            {
+                AddMenuItemIfNotExists("Masala Chai", 25, chaiCategory.Id);
+                AddMenuItemIfNotExists("Adrak Chai", 25, chaiCategory.Id);
+            }
 
-            var defaultMenuItems = new List<(string Name, decimal Price, int categoryId)>
+            if(pizzaCategory != null)
+            {
+                AddMenuItemIfNotExists("Margherita Pizza", 199, pizzaCategory.Id);
+                AddMenuItemIfNotExists("Peppy Pizza", 269, pizzaCategory.Id);
+            }
+        }
+
+        private void AddMenuItemIfNotExists(string name, decimal price, int categoryId)
+        {
+            if (!context.MenuItems.Any(m => m.Name == name && m.CategoryId == categoryId))
+            {
+                context.MenuItems.Add(new MenuItem
                 {
-                    ("Masala Chai", 25, chaiCategoryId),
-                    ("Cappuccino", 50, chaiCategoryId),
-                    ("Margherita Pizza", 199, pizzaCategoryId),
+                    Name = name,
+                    Price = price,
+                    CategoryId = categoryId 
+                });
+            }
+        }
+
+        private void SeedUsers()
+        {
+            if (!context.Users.Any(u => u.Username == "admin"))
+            {
+                var adminUser = new User
+                {
+                    Username = "admin",
+                    Role = "admin",
                 };
-            foreach (var menuItem in defaultMenuItems)
-            {
-                if(!db.MenuItems.Any(m => m.Name == menuItem.Name && m.CategoryId == menuItem.categoryId))
-                {
-                    db.MenuItems.Add(new MenuItem
-                    {
-                        Name = menuItem.Name,
-                        Price = menuItem.Price,
-                        CategoryId = menuItem.categoryId
-                    });
-                }
+
+                adminUser.Password = passwordHasher.HashPassword(adminUser, "Admin@123");
+
+                context.Users.Add(adminUser);
             }
-            db.SaveChanges();
         }
     }
 }

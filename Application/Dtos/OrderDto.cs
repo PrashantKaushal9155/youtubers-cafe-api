@@ -1,4 +1,4 @@
-﻿namespace YoutubersChai.Api.Domain.Dtos
+﻿namespace YoutubersChai.Api.Application.Dtos
 {
     public class OrderDto
     {

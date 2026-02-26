@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using YoutubersChai.Api.Domain.Models;
+using YoutubersChai.Api.Domain.Entities;
 
 namespace YoutubersChai.Api.Infrastructure.Data
 {
@@ -10,6 +10,7 @@ namespace YoutubersChai.Api.Infrastructure.Data
         public DbSet<Category> Categories { get; set; }
         public DbSet<OrderItem> OrderItems { get; set; }
         public DbSet<Order> Orders { get; set; }
+        public DbSet<User> Users { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -1,9 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
-using YoutubersChai.Api.Domain.Dtos;
-using YoutubersChai.Api.Domain.Models;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
+using YoutubersChai.Api.Application.Dtos;
+using YoutubersChai.Api.Domain.Entities;
+using YoutubersChai.Api.Domain.Enums;
 using YoutubersChai.Api.Infrastructure.Data;
 
-namespace YoutubersChai.Api.Endpoints
+namespace YoutubersChai.Api.Presentation.Endpoints
 {
     public static class OrdersEndpoints
     {
@@ -18,6 +20,7 @@ namespace YoutubersChai.Api.Endpoints
 
                 return Results.Ok(orders);
             })
+                .RequireAuthorization(new AuthorizeAttribute { Roles = "Admin" })
                 .WithTags("Orders");
 
             app.MapGet("/api/orders/{id}", async (int id, AppDbContext db) =>
@@ -29,6 +32,7 @@ namespace YoutubersChai.Api.Endpoints
 
                 return order is not null ? Results.Ok(order) : Results.NotFound();
             })
+                .RequireAuthorization(new AuthorizeAttribute { Roles = "Admin" })
                 .WithTags("Orders");
 
             app.MapPost("api/orders/", async (OrderDto orderDto, AppDbContext db) =>
@@ -52,12 +56,13 @@ namespace YoutubersChai.Api.Endpoints
 
                 return Results.Created($"/api/orders/{order.Id}", order);
             })
+                .RequireAuthorization()
                 .WithTags("Orders");
 
             app.MapPut("api/orders/{id}/status", async (int id, OrderStatusUpdateDto statusDto, AppDbContext db) =>
             {
                 var order = await db.Orders.FindAsync(id);
-                if(order is null)
+                if (order is null)
                     return Results.NotFound();
 
                 order.Status = statusDto.Status;
@@ -66,6 +71,7 @@ namespace YoutubersChai.Api.Endpoints
                 await db.SaveChangesAsync();
                 return Results.Ok(order);
             })
+                .RequireAuthorization(new AuthorizeAttribute { Roles = "Admin" })
                 .WithTags("Orders");
         }
     }

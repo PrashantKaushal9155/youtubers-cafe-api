@@ -22,7 +22,7 @@ namespace YoutubersChai.Api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("YoutubersChai.Api.Domain.Models.Category", b =>
+            modelBuilder.Entity("YoutubersChai.Api.Domain.Entities.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -38,7 +38,7 @@ namespace YoutubersChai.Api.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("YoutubersChai.Api.Domain.Models.MenuItem", b =>
+            modelBuilder.Entity("YoutubersChai.Api.Domain.Entities.MenuItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -65,7 +65,7 @@ namespace YoutubersChai.Api.Migrations
                     b.ToTable("MenuItems");
                 });
 
-            modelBuilder.Entity("YoutubersChai.Api.Domain.Models.Order", b =>
+            modelBuilder.Entity("YoutubersChai.Api.Domain.Entities.Order", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -91,7 +91,7 @@ namespace YoutubersChai.Api.Migrations
                     b.ToTable("Orders");
                 });
 
-            modelBuilder.Entity("YoutubersChai.Api.Domain.Models.OrderItem", b =>
+            modelBuilder.Entity("YoutubersChai.Api.Domain.Entities.OrderItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -120,9 +120,38 @@ namespace YoutubersChai.Api.Migrations
                     b.ToTable("OrderItems");
                 });
 
-            modelBuilder.Entity("YoutubersChai.Api.Domain.Models.MenuItem", b =>
+            modelBuilder.Entity("YoutubersChai.Api.Domain.Entities.User", b =>
                 {
-                    b.HasOne("YoutubersChai.Api.Domain.Models.Category", "Category")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RefreshToken")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("RefreshTokenExpiry")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("YoutubersChai.Api.Domain.Entities.MenuItem", b =>
+                {
+                    b.HasOne("YoutubersChai.Api.Domain.Entities.Category", "Category")
                         .WithMany("MenuItems")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -131,15 +160,15 @@ namespace YoutubersChai.Api.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("YoutubersChai.Api.Domain.Models.OrderItem", b =>
+            modelBuilder.Entity("YoutubersChai.Api.Domain.Entities.OrderItem", b =>
                 {
-                    b.HasOne("YoutubersChai.Api.Domain.Models.MenuItem", "MenuItem")
+                    b.HasOne("YoutubersChai.Api.Domain.Entities.MenuItem", "MenuItem")
                         .WithMany()
                         .HasForeignKey("MenuItemId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("YoutubersChai.Api.Domain.Models.Order", "Order")
+                    b.HasOne("YoutubersChai.Api.Domain.Entities.Order", "Order")
                         .WithMany("OrderItems")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -150,12 +179,12 @@ namespace YoutubersChai.Api.Migrations
                     b.Navigation("Order");
                 });
 
-            modelBuilder.Entity("YoutubersChai.Api.Domain.Models.Category", b =>
+            modelBuilder.Entity("YoutubersChai.Api.Domain.Entities.Category", b =>
                 {
                     b.Navigation("MenuItems");
                 });
 
-            modelBuilder.Entity("YoutubersChai.Api.Domain.Models.Order", b =>
+            modelBuilder.Entity("YoutubersChai.Api.Domain.Entities.Order", b =>
                 {
                     b.Navigation("OrderItems");
                 });

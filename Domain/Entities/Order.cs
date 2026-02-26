@@ -1,6 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+﻿using YoutubersChai.Api.Domain.Enums;
 
-namespace YoutubersChai.Api.Domain.Models
+namespace YoutubersChai.Api.Domain.Entities
 {
     public class Order
     {
